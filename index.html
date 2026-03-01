@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartStore Pro</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginContainer" class="login-box">
+    <h2>SmartStore Login</h2>
+    <input type="text" id="usuario" placeholder="Usuario">
+    <input type="password" id="password" placeholder="Contraseña">
+    <button onclick="login()">Ingresar</button>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;">
+
+<header>
+    <h1>SmartStore</h1>
+    <div>
+        <button onclick="mostrarVentas()">Ventas</button>
+        <button onclick="mostrarHistorial()">Historial</button>
+        <button onclick="logout()">Cerrar sesión</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- PANTALLA VENTAS -->
+    <div id="pantallaVentas">
+
+        <div class="card">
+            <h2>Registrar Venta</h2>
+
+            <input type="text" id="cliente" placeholder="Nombre del Cliente">
+            <input type="text" id="buscarModelo" placeholder="Buscar celular...">
+
+            <select id="modelo"></select>
+
+            <input type="number" id="cantidad" placeholder="Cantidad" min="1">
+
+            <button onclick="agregarVenta()">Agregar al carrito</button>
+            <button onclick="finalizarVenta()">Finalizar Venta</button>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Modelo</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="tablaVentas"></tbody>
+        </table>
+
+        <div class="total" id="totalGeneral">
+            Total General: S/ 0
+        </div>
+
+    </div>
+    <hr>
+<h3>Agregar Nuevo Producto</h3>
+
+<input type="text" id="nuevoModelo" placeholder="Nombre del modelo">
+<input type="number" id="nuevoPrecio" placeholder="Precio">
+<button onclick="agregarProducto()">Agregar Producto</button>
+
+    <!-- PANTALLA HISTORIAL -->
+    <div id="pantallaHistorial" style="display:none;">
+
+        <h2>Historial de Ventas</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Modelo</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="tablaHistorial"></tbody>
+        </table>
+
+    </div>
+
+</div>
+</div>
+<!-- PANTALLA BAUCHER -->
+<div id="pantallaBaucher" style="display:none;">
+
+    <div class="card" id="baucherContenido">
+        <h2>Comprobante de Compra</h2>
+
+        <p><strong>Fecha:</strong> <span id="baucherFecha"></span></p>
+        <p><strong>Cliente:</strong> <span id="baucherCliente"></span></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Modelo</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="baucherTabla"></tbody>
+        </table>
+
+        <h3 id="baucherTotal"></h3>
+
+        <button onclick="imprimirBaucher()">Imprimir</button>
+        <button onclick="volverVentas()">Volver</button>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
